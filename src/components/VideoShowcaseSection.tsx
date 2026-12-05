@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { VIDEO_CATALOG } from "@/data/videos";
 import { VideoCategory } from "@/data/types";
 import { VideoPlayerCard } from "./VideoPlayerCard";
+import { YouTubeIcon, VimeoIcon } from "./SocialBrandIcons";
 
 type FilterValue = "all" | VideoCategory;
 
@@ -28,13 +28,13 @@ export function VideoShowcaseSection() {
   return (
     <section
       id="videos"
-      className="border-b border-slate-200 bg-white py-20 sm:py-28"
+      className="bg-white py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Header */}
-        <div className="grid gap-6 border-b border-slate-200 pb-8 lg:grid-cols-12 lg:items-end">
+        {/* Header */}
+        <div className="grid gap-6 pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-xs font-extrabold tracking-[0.2em] text-[#E24A4A] uppercase">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#E24A4A] uppercase">
               {locale === "ar" ? "٠٥ / معرض الفيديو والإنتاج" : "05 / VIDEO SHOWCASE"}
             </p>
             <h2 className="editorial-title mt-3 text-3xl font-extrabold text-slate-950 sm:text-5xl">
@@ -51,9 +51,9 @@ export function VideoShowcaseSection() {
           </p>
         </div>
 
-        {/* Clean Underline Filter Tabs */}
+        {/* Soft Pill Filter Tabs */}
         <div
-          className="mt-7 flex flex-wrap items-center gap-2 sm:gap-3"
+          className="mt-4 flex flex-wrap items-center gap-2"
           role="tablist"
           aria-label={locale === "ar" ? "تصنيفات الفيديو" : "Video categories"}
         >
@@ -66,10 +66,10 @@ export function VideoShowcaseSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(filter.id)}
-                className={`min-h-[42px] border px-4 py-2 text-xs font-bold tracking-[0.08em] uppercase transition-colors ${
+                className={`min-h-[42px] rounded-full px-5 py-2 text-xs font-bold transition-all duration-300 ease-out ${
                   isActive
-                    ? "border-[#0E131F] bg-[#0E131F] text-white"
-                    : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-400 hover:text-slate-950"
+                    ? "bg-[#0E131F] text-white shadow-sm"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-950"
                 }`}
               >
                 {t(filter.label)}
@@ -78,8 +78,8 @@ export function VideoShowcaseSection() {
           })}
         </div>
 
-        {/* Asymmetrical Screening Grid (First item spans 2 cols when viewing All) */}
-        <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        {/* Fluid Asymmetrical Screening Grid */}
+        <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filteredVideos.map((video, index) => (
             <VideoPlayerCard
               key={video.id}
@@ -89,31 +89,31 @@ export function VideoShowcaseSection() {
           ))}
         </div>
 
-        {/* Official Channel Archives */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 pt-4">
+        {/* Official Channel Archives with Brand Logos */}
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-7">
           <p className="text-xs font-medium text-slate-500">
             {locale === "ar"
               ? "جميع الفيديوهات مرتبطة مباشرة بالمصادر الرسمية على YouTube و Vimeo."
               : "All videos stream directly from official verified YouTube and Vimeo channels."}
           </p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="https://www.youtube.com/@MohamedElhagan"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.1em] text-[#E24A4A] uppercase hover:text-[#C93B3B]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-xs font-bold text-slate-800 transition-all duration-300 hover:bg-slate-200"
             >
+              <YouTubeIcon className="h-4 w-4 text-[#FF0000]" />
               <span>{locale === "ar" ? "قناة يوتيوب الرسمية" : "Official YouTube"}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
               href="https://vimeo.com/promediaproduction"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.1em] text-slate-900 uppercase hover:text-[#E24A4A]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-xs font-bold text-slate-800 transition-all duration-300 hover:bg-slate-200"
             >
+              <VimeoIcon className="h-4 w-4 text-[#1AB7EA]" />
               <span>{locale === "ar" ? "أرشيف بروميديا Vimeo" : "ProMedia Vimeo"}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>

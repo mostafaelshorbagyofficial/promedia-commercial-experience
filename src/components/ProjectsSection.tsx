@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { BRAND_PROJECTS } from "@/data/projects";
 import { BRAND_LOGOS } from "@/data/company";
@@ -13,13 +13,13 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-slate-200 bg-[#F8FAFC] py-20 sm:py-28"
+      className="bg-[#F8FAFC] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="grid gap-6 border-b border-slate-200 pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-6 pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-xs font-extrabold tracking-[0.2em] text-[#E24A4A] uppercase">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#E24A4A] uppercase">
               {locale === "ar" ? "٠٦ / مشاريع وتجارب مختارة" : "06 / SELECTED BRAND PROJECTS"}
             </p>
             <h2 className="editorial-title mt-3 text-3xl font-extrabold text-slate-950 sm:text-5xl">
@@ -35,8 +35,8 @@ export function ProjectsSection() {
           </p>
         </div>
 
-        {/* Distinct Full-Width Editorial Project Showcases */}
-        <div className="mt-14 space-y-20 lg:space-y-28">
+        {/* Distinct Soft Editorial Project Showcases */}
+        <div className="space-y-20 lg:space-y-28">
           {BRAND_PROJECTS.map((project, idx) => {
             const reverse = idx % 2 === 1;
             return (
@@ -46,33 +46,32 @@ export function ProjectsSection() {
               >
                 {/* Visual Column (6 cols) */}
                 <div className={`lg:col-span-6 ${reverse ? "lg:order-2" : "lg:order-1"}`}>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-slate-900 shadow-lg shadow-slate-900/[0.06]">
                     <Image
                       src={project.image}
                       alt={t(project.imageAlt)}
                       fill
                       loading="lazy"
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                    <div
-                      className="absolute inset-x-0 top-0 h-1"
-                      style={{ backgroundColor: project.accentColor }}
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
 
                 {/* Narrative Column (6 cols) */}
                 <div className={`lg:col-span-6 ${reverse ? "lg:order-1" : "lg:order-2"}`}>
-                  <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-wrap items-center gap-3.5">
                     <span
-                      className="font-mono text-xs font-extrabold tracking-[0.16em] uppercase"
-                      style={{ color: project.accentColor }}
+                      className="inline-flex items-center rounded-full px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] uppercase"
+                      style={{
+                        color: project.accentColor,
+                        backgroundColor: `${project.accentColor}14`,
+                      }}
                     >
                       {project.number} · {t(project.category)}
                     </span>
                     {project.brandLogo && (
-                      <div className="flex h-10 items-center border-s border-slate-300 ps-4">
+                      <div className="flex h-10 items-center ps-1">
                         <Image
                           src={project.brandLogo}
                           alt={t(project.name)}
@@ -92,10 +91,10 @@ export function ProjectsSection() {
                     {t(project.summary)}
                   </p>
 
-                  {/* ProMedia & Mohamed Elhagan Documented Roles */}
-                  <div className="mt-6 grid gap-5 border-t border-slate-200 pt-5 sm:grid-cols-2">
+                  {/* Soft Contribution Split */}
+                  <div className="mt-6 grid gap-5 rounded-2xl bg-white p-5 shadow-xs sm:grid-cols-2">
                     <div>
-                      <p className="text-[11px] font-extrabold tracking-[0.14em] text-slate-950 uppercase">
+                      <p className="text-[11px] font-bold tracking-[0.1em] text-slate-900 uppercase">
                         {locale === "ar" ? "دور بروميديا" : "ProMedia Contribution"}
                       </p>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
@@ -103,7 +102,7 @@ export function ProjectsSection() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] font-extrabold tracking-[0.14em] text-slate-950 uppercase">
+                      <p className="text-[11px] font-bold tracking-[0.1em] text-slate-900 uppercase">
                         {locale === "ar" ? "دور محمد الهجان" : "Mohamed Elhagan"}
                       </p>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
@@ -113,14 +112,15 @@ export function ProjectsSection() {
                   </div>
 
                   {/* Verified Highlights */}
-                  <ul className="mt-5 space-y-2">
+                  <ul className="mt-5 space-y-2.5">
                     {project.highlights[locale].map((point) => (
                       <li
                         key={point}
                         className="flex items-start gap-2.5 text-xs font-medium text-slate-700 sm:text-sm"
                       >
-                        <Check
+                        <CheckCircle2
                           className="mt-0.5 h-4 w-4 shrink-0 text-[#E24A4A]"
+                          strokeWidth={1.75}
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -128,19 +128,19 @@ export function ProjectsSection() {
                     ))}
                   </ul>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-5">
+                  <div className="mt-7 flex flex-wrap items-center gap-4">
                     <a
                       href={project.watchUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[46px] items-center gap-2 bg-[#0E131F] px-5 py-2.5 text-xs font-bold tracking-[0.12em] text-white uppercase transition-colors hover:bg-[#E24A4A]"
+                      className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0E131F] px-6 py-2.5 text-xs font-bold tracking-[0.08em] text-white uppercase shadow-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#E24A4A]"
                     >
                       <span>{t(project.watchLabel)}</span>
-                      <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                      <ArrowRight className="h-4 w-4 rtl:rotate-180" strokeWidth={1.75} />
                     </a>
                     <a
                       href="#contact"
-                      className="text-xs font-bold tracking-[0.1em] text-slate-600 underline underline-offset-4 uppercase hover:text-[#E24A4A]"
+                      className="rounded-full px-3 py-2 text-xs font-bold text-slate-600 transition-colors hover:text-[#E24A4A]"
                     >
                       {locale === "ar" ? "استفسر عن مشروع مماثل" : "Inquire About Similar Work"}
                     </a>
@@ -152,8 +152,8 @@ export function ProjectsSection() {
         </div>
 
         {/* Authentic Client & Network Brand Logos Wall */}
-        <div className="mt-24 border-t border-slate-200 pt-14">
-          <p className="text-center text-xs font-extrabold tracking-[0.2em] text-slate-500 uppercase">
+        <div className="mt-24 border-t border-slate-200/70 pt-14">
+          <p className="text-center text-xs font-bold tracking-[0.18em] text-slate-500 uppercase">
             {locale === "ar"
               ? "علامات تجارية وقنوات ومؤسسات موثّقة في سجل أعمال بروميديا"
               : "Documented Brands, Networks & Institutions Across ProMedia's Portfolio"}
@@ -163,7 +163,7 @@ export function ProjectsSection() {
             {BRAND_LOGOS.map((brand) => (
               <div
                 key={brand.name}
-                className="flex h-14 items-center justify-center px-3 opacity-80 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+                className="flex h-14 items-center justify-center px-3 opacity-75 grayscale transition-all duration-300 ease-out hover:opacity-100 hover:grayscale-0"
               >
                 <Image
                   src={brand.src}
