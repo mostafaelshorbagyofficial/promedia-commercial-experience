@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { COMPANY_INFO } from "@/data/company";
+import { ELHAGAN_PROFILE } from "@/data/elhagan";
 import { SOCIAL_ACCOUNTS } from "@/data/socials";
 import { SocialPlatformIcon, WhatsAppIcon } from "./SocialBrandIcons";
 
@@ -14,74 +14,81 @@ const LIGHT_BRAND_COLOR: Record<string, string> = {
   facebook: "#1877F2",
   tiktok: "#0F172A",
   linkedin: "#0A66C2",
-  vimeo: "#1AB7EA",
   x: "#0F172A",
 };
 
 export function Footer() {
   const { locale, t } = useLanguage();
+  const mohamedSocials = SOCIAL_ACCOUNTS.filter(
+    (a) => a.owner === "Mohamed Elhagan"
+  );
 
   return (
     <footer className="border-t border-slate-100 bg-white py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          {/* Official ProMedia Identity */}
+          {/* Presenting Co-Brand */}
           <div className="md:col-span-5">
-            <Image
-              src={COMPANY_INFO.logo}
-              alt="ProMedia Official Logo"
-              width={132}
-              height={48}
-              className="h-11 w-auto object-contain"
-            />
+            <div className="flex items-center gap-3.5">
+              <Image
+                src={ELHAGAN_PROFILE.presentingLogo}
+                alt="ProMedia Official Logo"
+                width={108}
+                height={40}
+                className="h-9 w-auto object-contain"
+              />
+              <span className="h-6 w-px bg-slate-200" />
+              <div>
+                <p className="text-sm font-extrabold text-slate-950">
+                  {t(ELHAGAN_PROFILE.name)}
+                </p>
+                <p className="text-[11px] font-semibold text-[#E24A4A]">
+                  {locale === "ar" ? "تقديم بروميديا" : "Presented by ProMedia"}
+                </p>
+              </div>
+            </div>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-500">
-              {locale === "ar"
-                ? "بروميديا للإنتاج الإعلامي — شريكك الإعلاني والإبداعي والإنتاجي لبناء حضور تجاري مؤثر عبر مصر والخليج وأوروبا."
-                : "ProMedia Production House — a commercial production, advertising, and creator partnership agency operating across Egypt, the GCC, and Europe."}
+              {t(ELHAGAN_PROFILE.bio.lead)}
             </p>
           </div>
 
-          {/* Official Portals */}
+          {/* Direct Links */}
           <div className="md:col-span-3">
             <p className="text-xs font-bold tracking-[0.12em] text-slate-900 uppercase">
-              {locale === "ar" ? "الروابط الرسمية" : "Official Portals"}
+              {locale === "ar" ? "روابط مباشرة" : "Direct Links"}
             </p>
             <ul className="mt-4 space-y-2.5 text-xs font-semibold text-slate-600">
               <li>
                 <a
-                  href={COMPANY_INFO.officialWebsite}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[#E24A4A]"
-                >
-                  <span>pro-media.net</span>
-                  <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={COMPANY_INFO.elhaganPortfolio}
+                  href={ELHAGAN_PROFILE.officialPortfolio}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 transition-colors hover:text-[#E24A4A]"
                 >
                   <span>
-                    {locale === "ar"
-                      ? "الموقع الرسمي لمحمد الهجان"
-                      : "Mohamed Elhagan Portfolio"}
+                    {locale === "ar" ? "الموقع الشخصي الرسمي" : "Official Portfolio"}
                   </span>
                   <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
                 </a>
               </li>
               <li>
                 <a
-                  href={COMPANY_INFO.contact.whatsappHref}
+                  href={ELHAGAN_PROFILE.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-[#25D366]"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
-                  <span dir="ltr">{COMPANY_INFO.contact.whatsappDisplay}</span>
+                  <span dir="ltr">{ELHAGAN_PROFILE.contact.whatsappDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${ELHAGAN_PROFILE.contact.email}`}
+                  className="transition-colors hover:text-[#E24A4A]"
+                  dir="ltr"
+                >
+                  {ELHAGAN_PROFILE.contact.email}
                 </a>
               </li>
             </ul>
@@ -90,10 +97,10 @@ export function Footer() {
           {/* Official Social App Icons */}
           <div className="md:col-span-4">
             <p className="text-xs font-bold tracking-[0.12em] text-slate-900 uppercase">
-              {locale === "ar" ? "المنصات الرسمية" : "Official Social Channels"}
+              {locale === "ar" ? "الحسابات الرسمية" : "Official Social Channels"}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {SOCIAL_ACCOUNTS.map((s) => (
+              {mohamedSocials.map((s) => (
                 <a
                   key={s.id}
                   href={s.url}
@@ -114,10 +121,10 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} ProMedia Production House.{" "}
-            {locale === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
+            © {new Date().getFullYear()} {t(ELHAGAN_PROFILE.name)} ·{" "}
+            {locale === "ar" ? "تقديم بروميديا" : "Presented by ProMedia"}
           </p>
-          <p className="font-medium">{t(COMPANY_INFO.bases)}</p>
+          <p className="font-medium">{t(ELHAGAN_PROFILE.locations)}</p>
         </div>
       </div>
     </footer>

@@ -25,7 +25,7 @@ const cairo = Cairo({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pro-media.net";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mohamed-elhagan.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#FFFFFF",
@@ -37,47 +37,47 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ProMedia | Commercial Media Production, Advertising & Influence",
-    template: "%s | ProMedia",
+    default: "ProMedia Presents — Mohamed Elhagan | Media Personality, Director & Storyteller",
+    template: "%s | Mohamed Elhagan",
   },
   description:
-    "ProMedia Production House — commercial advertising, video production, digital shows, 4K podcasts, and influencer marketing across Egypt, the GCC, and Europe.",
+    "Presented by ProMedia — Official commercial showcase of Mohamed Elhagan: media personality, creative director, producer, host of El Turkaya & Tabasam, with 3M+ followers and 1B+ reported views.",
   keywords: [
-    "ProMedia",
-    "ProMedia Production House",
     "Mohamed Elhagan",
-    "Commercial Production Egypt",
-    "Influencer Marketing MENA",
-    "El Turkaya",
-    "Tabasam",
-    "Advertising Agency Egypt GCC",
-    "بروميديا للإنتاج الإعلامي",
     "محمد الهجان",
+    "ProMedia Presents Mohamed Elhagan",
+    "El Turkaya",
+    "التركاية",
+    "Tabasam",
+    "تبسم",
+    "Creative Director Egypt",
+    "Media Personality",
+    "Brand Partnerships Mohamed Elhagan",
   ],
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "en_US",
     alternateLocale: ["ar_EG"],
     url: SITE_URL,
-    siteName: "ProMedia",
-    title: "ProMedia — Commercial Media Production, Advertising & Influence",
+    siteName: "ProMedia Presents — Mohamed Elhagan",
+    title: "ProMedia Presents — Mohamed Elhagan",
     description:
-      "Connecting ambitious brands with commercial production, creative storytelling, and proven regional media influence.",
+      "Stories. Influence. Creative Vision. Explore Mohamed Elhagan's journey, audience impact, El Turkaya, Tabasam, and partnership opportunities.",
     images: [
       {
-        url: "/assets/company/promedia-production-set.jpg",
+        url: "/assets/mohamed-el-hagan/mohamed-elhagan-studio.jpg",
         width: 1200,
         height: 630,
-        alt: "ProMedia Production House",
+        alt: "Mohamed Elhagan — Presented by ProMedia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ProMedia | Commercial Media Production, Advertising & Influence",
+    title: "ProMedia Presents — Mohamed Elhagan",
     description:
-      "Connecting ambitious brands with commercial production, creative storytelling, and proven regional media influence.",
-    images: ["/assets/company/promedia-production-set.jpg"],
+      "Stories. Influence. Creative Vision. Explore Mohamed Elhagan's media presence, El Turkaya, and Tabasam.",
+    images: ["/assets/mohamed-el-hagan/mohamed-elhagan-studio.jpg"],
   },
   icons: {
     icon: "/assets/brand/promedia-logo.png",
@@ -96,25 +96,19 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "ProMedia Production House",
-    alternateName: "بروميديا للإنتاج الإعلامي",
-    url: SITE_URL,
-    logo: `${SITE_URL}/assets/brand/promedia-logo.png`,
-    foundingDate: "2014",
-    founder: {
-      "@type": "Person",
-      name: "Mohamed Elhagan",
-      url: "https://mohamed-elhagan.vercel.app/",
-    },
+    "@type": "Person",
+    name: "Mohamed Elhagan",
+    alternateName: "محمد الهجان",
+    jobTitle: "Media Personality, Creative Director & Producer",
+    url: "https://mohamed-elhagan.vercel.app/",
+    image: `${SITE_URL}/assets/mohamed-el-hagan/mohamed-elhagan-studio.jpg`,
     sameAs: [
-      "https://pro-media.net/",
-      "https://vimeo.com/promediaproduction",
       "https://www.youtube.com/@MohamedElhagan",
       "https://www.instagram.com/m.ellhagan/",
       "https://www.facebook.com/MohamedElhaganPromedia",
       "https://www.tiktok.com/@elhaganofficial",
       "https://www.linkedin.com/in/mohamed-mahmoud-elhagan-09ba2a338/",
+      "https://x.com/mohamedelhagan2",
     ],
   };
 

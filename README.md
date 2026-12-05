@@ -1,24 +1,17 @@
-# ProMedia — Commercial Digital Experience
+# ProMedia Presents — Mohamed Elhagan
 
-Premium bilingual (English LTR & Arabic RTL) commercial website for **ProMedia Production House**, designed to showcase ProMedia's advertising, creative media production, digital shows, and influencer marketing capabilities to brands, agencies, and corporate clients.
+Bilingual (English LTR & Arabic RTL) digital showcase presenting **Mohamed Elhagan** — media personality, creative director, producer, and storyteller — presented by **ProMedia**.
 
-## Architecture & Commercial Narrative
+## Narrative Hierarchy
 
-1. **Section 01 — ProMedia Introduction**: Cinematic dark editorial hero presenting ProMedia's identity, production capabilities, and dual CTAs.
-2. **Section 02 — What ProMedia Offers**: Three validated commercial pillars (*Advertising & Marketing*, *Creative Media & Production*, *Influencer Marketing & Brand Partnerships*) detailing what ProMedia does, the problem solved, and client deliverables.
-3. **Section 03 — Introducing Mohamed Elhagan**: Founder & CEO leadership profile with official photography, verified 20+ year career credentials (Cairo · Paris · GCC), and link to his official portfolio (`https://mohamed-elhagan.vercel.app/`).
-4. **Section 04 — Social Media & Audience Impact**: Animated cumulative reach presentation (`3M+ Followers`, `1B+ Views`, `500M+ Likes` with transparent non-live disclaimer) and verified official social channels.
-5. **Section 05 — Video Showcase**: Centralized configuration (`src/data/videos.ts`) with category filtering (`All`, `El Turkaya`, `Commercial Films`, `Media & Studio BTS`) and lazy-initialized inline YouTube/Vimeo players (zero iframe overhead on initial load).
-6. **Section 06 — Selected Brand Projects**: Editorial showcase of *El Turkaya*, *Tabasam (Tabsom)*, and *Luxury Automotive & Regional Brand Films* (Maserati, Jaguar, BMW, Alameed Coffee Kuwait, almentor, Palm Hills) plus a documented brands wall.
-7. **Section 07 — Why ProMedia**: Six concise, verified commercial advantages.
-8. **Section 08 — Commercial Contact**: Validated inquiry form connected to `POST /api/contact` with optional Resend/webhook delivery and direct WhatsApp/Email dispatch fallback (never faking email delivery).
-
-## Tech Stack
-
-- **Framework**: Next.js 15 (App Router) + React 19 + TypeScript
-- **Styling**: Tailwind CSS v4 + Editorial Dark Theme (`Cormorant Garamond`, `Manrope`, `Alexandria`)
-- **Motion**: Framer Motion (respecting `prefers-reduced-motion`)
-- **Icons**: Lucide React
+1. **ProMedia Visual Opening**: Large, centered official ProMedia logo introducing Mohamed Elhagan (presenting identity only).
+2. **Introducing Mohamed Elhagan**: Personal media spotlight, authentic portrait, reported reach callout, and official social links.
+3. **Mohamed's Story & Profile**: Verified biography, personal quote, and 9 documented roles sourced from `D:\mhare3\pro\الهجان`.
+4. **Achievements & Career Journey**: 20+ year international trajectory (Egypt, France, Spain, Kuwait, UAE, KSA), academic credentials, and collaboration logos.
+5. **Mohamed's Social Media Statistics**: `3M+ Followers`, `1B+ Views`, `500M+ Likes`, `488+ Episodes` (with transparent source disclosure) and official brand-icon social links.
+6. **El Turkaya Featured Project**: Official El Turkaya branding and 5 playable YouTube episodes with individual thumbnails and lazy inline players.
+7. **Tabasam (Tabsom) & Other Video Content**: Flagship Tabasam episodes (`118.3M` documented views, individual Facebook thumbnails & inline playback) plus Documentaries and Brand Films tabs.
+8. **Collaboration & Booking Contact**: Direct booking desk for Mohamed Elhagan (WhatsApp, Email, Egypt/France direct lines, and validated `/api/contact` form).
 
 ## Local Development
 
@@ -28,19 +21,3 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
-
-## Adding New Videos
-
-Edit `src/data/videos.ts` and append a new `VideoItem` entry (YouTube or Vimeo). No UI changes are required.
-
-## Environment Variables (Optional)
-
-See `.env.example`:
-- `NEXT_PUBLIC_SITE_URL` — Canonical production domain for SEO, `robots.txt`, and `sitemap.xml`
-- `RESEND_API_KEY` + `CONTACT_TO_EMAIL` + `CONTACT_FROM_EMAIL` — Enables automated email delivery from `/api/contact`
-- `CONTACT_WEBHOOK_URL` — Alternative CRM/Slack/Zapier webhook delivery
-
-## Source Verification & Recorded Limitations
-
-- Verified public sources inspected: `pro-media.net`, `mohamed-elhagan.vercel.app`, `elhagan-web.pages.dev`, `youtube.com/@MohamedElhagan`.
-- Three supplied Vercel preview URLs (`elzuzzat-digital-media-...`, `el-turkaya-...`, `tabsom-digital-...`) were gated behind Vercel Deployment Protection (SSO login) during autonomous research and are documented transparently as inaccessible preview links.

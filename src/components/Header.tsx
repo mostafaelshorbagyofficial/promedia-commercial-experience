@@ -4,23 +4,24 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Menu, X, Globe, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { COMPANY_INFO } from "@/data/company";
+import { ELHAGAN_PROFILE } from "@/data/elhagan";
 import { WhatsAppIcon } from "./SocialBrandIcons";
 
 const NAV_ITEMS = [
-  { id: "top", num: "01", label: { en: "ProMedia", ar: "بروميديا" } },
-  { id: "services", num: "02", label: { en: "Capabilities", ar: "الخدمات" } },
-  { id: "leadership", num: "03", label: { en: "Leadership", ar: "القيادة" } },
-  { id: "impact", num: "04", label: { en: "Impact", ar: "التأثير" } },
-  { id: "videos", num: "05", label: { en: "Showcase", ar: "الفيديوهات" } },
-  { id: "projects", num: "06", label: { en: "Projects", ar: "المشاريع" } },
-  { id: "contact", num: "07", label: { en: "Contact", ar: "تواصل" } },
+  { id: "opening", num: "01", label: { en: "Intro", ar: "المقدمة" } },
+  { id: "mohamed", num: "02", label: { en: "Mohamed", ar: "محمد الهجان" } },
+  { id: "story", num: "03", label: { en: "Story", ar: "القصة" } },
+  { id: "achievements", num: "04", label: { en: "Journey", ar: "المسيرة" } },
+  { id: "stats", num: "05", label: { en: "Stats", ar: "الإحصاءات" } },
+  { id: "el-turkaya", num: "06", label: { en: "El Turkaya", ar: "التركاية" } },
+  { id: "videos", num: "07", label: { en: "Tabasam & More", ar: "تبسّم والفيديوهات" } },
+  { id: "contact", num: "08", label: { en: "Collaborate", ar: "تواصل" } },
 ];
 
 export function Header() {
   const { locale, toggleLocale, t } = useLanguage();
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeId, setActiveId] = useState("top");
+  const [activeId, setActiveId] = useState("opening");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -54,7 +55,7 @@ export function Header() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl transition-all duration-300">
-        {/* Soft ProMedia Crimson Reading Progress Bar */}
+        {/* Smooth Crimson Reading Progress Bar */}
         <div className="h-[2.5px] w-full bg-slate-100/80">
           <div
             className="h-full rounded-e-full bg-[#E24A4A] transition-[width] duration-200 ease-out"
@@ -63,29 +64,34 @@ export function Header() {
         </div>
 
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Official ProMedia Logo */}
+          {/* Presenting Co-Brand Lockup (ProMedia × Mohamed Elhagan) */}
           <a
-            href="#top"
-            className="group flex items-center gap-3.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E24A4A]/40"
-            aria-label="ProMedia Home"
+            href="#opening"
+            className="group flex items-center gap-3 rounded-xl focus-visible:outline-none"
+            aria-label="ProMedia Presents Mohamed Elhagan"
           >
             <Image
-              src={COMPANY_INFO.logo}
+              src={ELHAGAN_PROFILE.presentingLogo}
               alt="ProMedia Official Logo"
-              width={118}
-              height={44}
-              className="h-10 w-auto object-contain transition-opacity duration-300 group-hover:opacity-90 sm:h-11"
+              width={104}
+              height={38}
+              className="h-8 w-auto object-contain sm:h-9"
               priority
             />
-            <span className="hidden h-5 w-px bg-slate-200 sm:block" />
-            <span className="hidden text-[11px] font-semibold tracking-[0.14em] text-slate-500 uppercase sm:block">
-              {t(COMPANY_INFO.tagline)}
-            </span>
+            <span className="h-5 w-px bg-slate-200" />
+            <div className="flex flex-col">
+              <span className="text-xs font-extrabold tracking-tight text-slate-950 transition-colors group-hover:text-[#E24A4A] sm:text-sm">
+                {locale === "ar" ? "محمد الهجان" : "MOHAMED ELHAGAN"}
+              </span>
+              <span className="text-[10px] font-bold tracking-[0.12em] text-[#E24A4A] uppercase">
+                {locale === "ar" ? "تقديم بروميديا" : "Presented by ProMedia"}
+              </span>
+            </div>
           </a>
 
-          {/* Fluid Pill-Soft Desktop Navigation */}
+          {/* Desktop Navigation */}
           <nav
-            className="hidden items-center gap-1 xl:flex"
+            className="hidden items-center gap-0.5 xl:flex"
             aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}
           >
             {NAV_ITEMS.map((item) => {
@@ -94,7 +100,7 @@ export function Header() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-300 ease-out ${
+                  className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-300 ease-out ${
                     isActive
                       ? "bg-slate-100/90 text-slate-950"
                       : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
@@ -113,7 +119,7 @@ export function Header() {
             })}
           </nav>
 
-          {/* Soft Rounded Actions */}
+          {/* Actions */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -127,9 +133,9 @@ export function Header() {
 
             <a
               href="#contact"
-              className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-[#E24A4A] px-5 py-2 text-xs font-bold tracking-[0.04em] text-white shadow-sm shadow-[#E24A4A]/20 transition-all duration-300 ease-out hover:bg-[#C93B3B] hover:shadow-md hover:shadow-[#E24A4A]/25 sm:inline-flex"
+              className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-[#E24A4A] px-5 py-2 text-xs font-bold tracking-[0.04em] text-white shadow-sm shadow-[#E24A4A]/20 transition-all duration-300 ease-out hover:bg-[#C93B3B] sm:inline-flex"
             >
-              <span>{locale === "ar" ? "ابدأ حملتك" : "Work With Us"}</span>
+              <span>{locale === "ar" ? "تعاون مع الهجان" : "Collaborate"}</span>
               <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={2} aria-hidden="true" />
             </a>
 
@@ -150,7 +156,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Full-Height Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="fixed inset-x-0 top-[78px] bottom-0 z-40 overflow-y-auto bg-white/98 px-6 py-8 backdrop-blur-xl xl:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
@@ -159,7 +165,7 @@ export function Header() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[52px] items-center justify-between rounded-2xl px-4 py-3 text-base font-bold text-slate-900 transition-colors duration-200 hover:bg-slate-50 hover:text-[#E24A4A]"
+                className="flex min-h-[50px] items-center justify-between rounded-2xl px-4 py-3 text-base font-bold text-slate-900 transition-colors duration-200 hover:bg-slate-50 hover:text-[#E24A4A]"
               >
                 <span className="flex items-center gap-3">
                   <span className="font-mono text-xs text-[#E24A4A]">{item.num}</span>
@@ -176,16 +182,16 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="flex min-h-[50px] items-center justify-center rounded-full bg-[#E24A4A] px-6 py-3 text-sm font-bold text-white shadow-sm shadow-[#E24A4A]/20"
             >
-              {t(COMPANY_INFO.hero.secondaryCta)}
+              {locale === "ar" ? "تعاون مع محمد الهجان" : "Collaborate With Mohamed"}
             </a>
             <a
-              href={COMPANY_INFO.contact.whatsappHref}
+              href={ELHAGAN_PROFILE.contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-sm font-bold text-slate-800"
             >
               <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-              <span>WhatsApp · {COMPANY_INFO.contact.whatsappDisplay}</span>
+              <span>WhatsApp · {ELHAGAN_PROFILE.contact.whatsappDisplay}</span>
             </a>
           </div>
         </div>

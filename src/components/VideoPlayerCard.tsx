@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Play, X, Loader2, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { VideoItem } from "@/data/types";
-import { YouTubeIcon, VimeoIcon } from "./SocialBrandIcons";
+import { YouTubeIcon, VimeoIcon, FacebookIcon } from "./SocialBrandIcons";
 
 interface VideoPlayerCardProps {
   video: VideoItem;
@@ -33,24 +33,26 @@ export function VideoPlayerCard({
     setHasError(false);
   };
 
-  const categoryLabel =
-    video.category === "el-turkaya"
-      ? locale === "ar"
-        ? "التركاية"
-        : "El Turkaya"
-      : video.category === "commercial"
-        ? locale === "ar"
-          ? "إنتاج إعلاني"
-          : "Commercial Film"
-        : locale === "ar"
-          ? "رؤى إعلامية"
-          : "Media Insights";
+  const renderPlatformIcon = () => {
+    if (video.platform === "youtube") {
+      return <YouTubeIcon className="h-3.5 w-3.5 text-[#FF0000]" />;
+    }
+    if (video.platform === "facebook") {
+      return <FacebookIcon className="h-3.5 w-3.5 text-[#1877F2]" />;
+    }
+    return <VimeoIcon className="h-3.5 w-3.5 text-[#1AB7EA]" />;
+  };
+
+  const platformName =
+    video.platform === "youtube"
+      ? "YouTube"
+      : video.platform === "facebook"
+        ? "Facebook"
+        : "Vimeo";
 
   return (
-    <article
-      className={`group flex flex-col ${featured ? "lg:col-span-2" : ""}`}
-    >
-      {/* Smoothly Rounded 16:9 Cinema Stage */}
+    <article className={`group flex flex-col ${featured ? "lg:col-span-2" : ""}`}>
+      {/* Smoothly Rounded 16:9 Media Stage */}
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-900 shadow-md shadow-slate-900/[0.06] transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-slate-900/10">
         {!isPlaying ? (
           <>
@@ -68,22 +70,29 @@ export function VideoPlayerCard({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent" />
 
-            {/* Soft Pill Badges */}
+            {/* Top Badges */}
             <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-              <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold tracking-[0.08em] text-slate-900 uppercase backdrop-blur-md">
-                {categoryLabel}
-              </span>
-              {(video.duration || video.year) && (
+              {video.viewsBadge ? (
+                <span className="rounded-full bg-[#E24A4A] px-3 py-1 text-[10px] font-bold tracking-[0.04em] text-white shadow-sm">
+                  {t(video.viewsBadge)}
+                </span>
+              ) : (
+                <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold tracking-[0.06em] text-slate-900 uppercase backdrop-blur-md">
+                  {platformName}
+                </span>
+              )}
+
+              {video.duration && (
                 <span
                   dir="ltr"
                   className="rounded-full bg-slate-950/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md"
                 >
-                  {video.duration || video.year}
+                  {video.duration}
                 </span>
               )}
             </div>
 
-            {/* Smooth Play Button */}
+            {/* Individual Play Button */}
             <button
               type="button"
               onClick={handlePlay}
@@ -124,11 +133,7 @@ export function VideoPlayerCard({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#E24A4A] px-5 py-2 text-xs font-bold text-white"
                 >
-                  {video.platform === "youtube" ? (
-                    <YouTubeIcon className="h-3.5 w-3.5" />
-                  ) : (
-                    <VimeoIcon className="h-3.5 w-3.5" />
-                  )}
+                  {renderPlatformIcon()}
                   <span>{locale === "ar" ? "فتح الفيديو" : "Open Video"}</span>
                 </a>
               </div>
@@ -159,7 +164,7 @@ export function VideoPlayerCard({
         )}
       </div>
 
-      {/* Soft Metadata Below Video */}
+      {/* Metadata Below Video */}
       <div className="mt-4 flex flex-1 flex-col justify-between px-1">
         <div>
           <h3 className="text-base font-bold leading-snug text-slate-950 sm:text-lg">
@@ -197,12 +202,8 @@ export function VideoPlayerCard({
             rel="noopener noreferrer"
             className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-500 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900"
           >
-            {video.platform === "youtube" ? (
-              <YouTubeIcon className="h-3.5 w-3.5 text-[#FF0000]" />
-            ) : (
-              <VimeoIcon className="h-3.5 w-3.5 text-[#1AB7EA]" />
-            )}
-            <span>{video.platform === "youtube" ? "YouTube" : "Vimeo"}</span>
+            {renderPlatformIcon()}
+            <span>{platformName}</span>
           </a>
         </div>
       </div>

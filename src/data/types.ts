@@ -5,27 +5,8 @@ export interface LocalizedText {
   ar: string;
 }
 
-export interface ServicePillar {
-  id: string;
-  number: string;
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  whatWeDo: LocalizedText;
-  problemSolved: LocalizedText;
-  deliverables: {
-    en: string[];
-    ar: string[];
-  };
-  image: string;
-  imageAlt: LocalizedText;
-  sourceServices: {
-    en: string[];
-    ar: string[];
-  };
-}
-
-export type VideoPlatform = "youtube" | "vimeo";
-export type VideoCategory = "el-turkaya" | "commercial" | "media-insights";
+export type VideoPlatform = "youtube" | "vimeo" | "facebook";
+export type VideoCategory = "el-turkaya" | "tabasam" | "documentaries" | "brand-media";
 
 export interface VideoItem {
   id: string;
@@ -38,29 +19,15 @@ export interface VideoItem {
   category: VideoCategory;
   featured: boolean;
   duration?: string;
-  year?: string;
+  viewsBadge?: LocalizedText;
 }
 
-export interface BrandProject {
+export interface TimelineEntry {
   id: string;
-  number: string;
-  name: LocalizedText;
-  category: LocalizedText;
-  summary: LocalizedText;
-  promediaRole: LocalizedText;
-  elhaganInvolvement: LocalizedText;
-  highlights: {
-    en: string[];
-    ar: string[];
-  };
-  image: string;
-  imageAlt: LocalizedText;
-  secondaryImage?: string;
-  brandLogo?: string;
-  accentColor: string;
-  watchUrl: string;
-  watchLabel: LocalizedText;
-  featuredVideoId?: string;
+  period: string;
+  title: LocalizedText;
+  organization: LocalizedText;
+  location: LocalizedText;
 }
 
 export interface SocialAccount {
