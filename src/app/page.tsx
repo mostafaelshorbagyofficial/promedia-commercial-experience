@@ -11,24 +11,24 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#070709] text-[#f4f1ea]">
+    <div className="relative min-h-screen bg-white text-[#0f172a]">
       <Header />
       <main>
-        {/* Section 01 — ProMedia Introduction */}
+        {/* 01 — ProMedia Introduction */}
         <HeroSection />
-        {/* Section 02 — What ProMedia Offers */}
+        {/* 02 — Services & Capabilities */}
         <ServicesSection />
-        {/* Section 03 — Introducing Mohamed Elhagan */}
+        {/* 03 — Mohamed Elhagan (Media Leadership) */}
         <FounderSection />
-        {/* Section 04 — Social Media & Audience Impact */}
+        {/* 04 — Audience & Media Impact */}
         <ImpactSection />
-        {/* Section 05 — Video Showcase */}
+        {/* 05 — Video Showcase */}
         <VideoShowcaseSection />
-        {/* Section 06 — Selected Brand Projects */}
+        {/* 06 — Selected Brand Projects */}
         <ProjectsSection />
-        {/* Section 07 — Why ProMedia */}
+        {/* 07 — Why ProMedia */}
         <WhyPromediaSection />
-        {/* Section 08 — Commercial Contact */}
+        {/* 08 — Commercial Contact */}
         <ContactSection />
       </main>
       <Footer />

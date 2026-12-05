@@ -10,46 +10,48 @@ export function WhyPromediaSection() {
   return (
     <section
       id="why-promedia"
-      className="relative border-t border-[#f4f1ea]/10 bg-[#070709] py-20 sm:py-28"
+      className="border-b border-slate-200 bg-white py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#f4f1ea]/10 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#c8a97e] uppercase">
-              {locale === "ar" ? "٠٧ / الميزة التجارية" : "07 / WHY PROMEDIA"}
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left 5 Columns: Sticky Editorial Value Statement */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <p className="text-xs font-extrabold tracking-[0.2em] text-[#E24A4A] uppercase">
+              {locale === "ar" ? "٠٧ / لماذا بروميديا" : "07 / WHY PROMEDIA"}
             </p>
-            <h2 className="font-display mt-3 text-3xl font-semibold leading-tight text-[#f4f1ea] sm:text-5xl">
+            <h2 className="editorial-title mt-3 text-3xl font-extrabold text-slate-950 sm:text-5xl">
               {locale === "ar"
-                ? "لماذا تختار العلامات التجارية العمل مع بروميديا"
-                : "Why Ambitious Brands Partner With ProMedia"}
+                ? "مبنية للعلامات التجارية التي تبحث عن أثر حقيقي لا مجرد محتوى عابر."
+                : "Built for Brands That Demand Real Commercial Presence."}
             </h2>
+            <p className="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {locale === "ar"
+                ? "نجمع بين استوديو إنتاج متكامل، وخبرة تلفزيونية وإعلانية إقليمية، وشبكة مؤثرين فاعلة — لنختصر الطريق بين الفكرة والسوق."
+                : "By uniting an in-house production house, two decades of broadcast direction, and a managed 500+ creator network, ProMedia removes the gap between great creative and real audience reach."}
+            </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#a6a095]">
-            {locale === "ar"
-              ? "ميزة تنافسية مبنية على قدرات موثّقة تجمع بين الاستوديو والقيادة الإعلامية وقوة التأثير."
-              : "A commercial advantage rooted in verified studio production, two decades of broadcast experience, and authentic regional audience trust."}
-          </p>
-        </div>
 
-        <div className="mt-12 grid gap-px bg-[#f4f1ea]/10 sm:grid-cols-2 lg:grid-cols-3">
-          {COMPANY_INFO.whyPromedia.map((item) => (
-            <div
-              key={item.number}
-              className="flex flex-col justify-between bg-[#0a0a0d] p-7 sm:p-9"
-            >
-              <div>
-                <span className="font-display text-2xl font-semibold text-[#c8a97e]">
+          {/* Right 7 Columns: Clean Numbered Evidence List (Zero Card Clutter) */}
+          <div className="divide-y divide-slate-200 border-t border-b border-slate-200 lg:col-span-7">
+            {COMPANY_INFO.whyPromedia.map((item) => (
+              <div
+                key={item.number}
+                className="grid gap-3 py-7 sm:grid-cols-12 sm:gap-6"
+              >
+                <span className="font-mono text-sm font-extrabold text-[#E24A4A] sm:col-span-2">
                   {item.number}
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-[#f4f1ea]">
-                  {t(item.title)}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#a6a095]">
-                  {t(item.description)}
-                </p>
+                <div className="sm:col-span-10">
+                  <h3 className="text-lg font-extrabold text-slate-950 sm:text-xl">
+                    {t(item.title)}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {t(item.description)}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

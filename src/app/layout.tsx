@@ -1,33 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope, Alexandria } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display, Cairo } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const manrope = Manrope({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const alexandria = Alexandria({
+const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-alexandria",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-cairo",
   display: "swap",
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pro-media.net";
 
 export const viewport: Viewport = {
-  themeColor: "#070709",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -36,17 +37,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ProMedia | Advertising, Creative Production & Media Influence",
+    default: "ProMedia | Commercial Media Production, Advertising & Influence",
     template: "%s | ProMedia",
   },
   description:
-    "ProMedia is a full-service media production house and commercial creative agency founded by Mohamed Elhagan. Advertising, cinema & commercial production, TV & digital shows, 4K podcasts, and influencer partnerships across Egypt, the GCC, and Europe.",
+    "ProMedia Production House — commercial advertising, video production, digital shows, 4K podcasts, and influencer marketing across Egypt, the GCC, and Europe.",
   keywords: [
     "ProMedia",
     "ProMedia Production House",
     "Mohamed Elhagan",
     "Commercial Production Egypt",
-    "Creative Media Agency Cairo",
     "Influencer Marketing MENA",
     "El Turkaya",
     "Tabasam",
@@ -60,23 +60,23 @@ export const metadata: Metadata = {
     alternateLocale: ["ar_EG"],
     url: SITE_URL,
     siteName: "ProMedia",
-    title: "ProMedia — We Create Stories. We Build Influence. We Move Brands Forward.",
+    title: "ProMedia — Commercial Media Production, Advertising & Influence",
     description:
-      "Commercial advertising, cinema production, digital shows, and influencer partnerships by ProMedia Production House.",
+      "Connecting ambitious brands with commercial production, creative storytelling, and proven regional media influence.",
     images: [
       {
         url: "/assets/company/promedia-production-set.jpg",
         width: 1200,
         height: 630,
-        alt: "ProMedia Production House — Commercial Digital Experience",
+        alt: "ProMedia Production House",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ProMedia | Advertising, Creative Production & Media Influence",
+    title: "ProMedia | Commercial Media Production, Advertising & Influence",
     description:
-      "Commercial advertising, cinema production, digital shows, and influencer partnerships by ProMedia Production House.",
+      "Connecting ambitious brands with commercial production, creative storytelling, and proven regional media influence.",
     images: ["/assets/company/promedia-production-set.jpg"],
   },
   icons: {
@@ -116,24 +116,16 @@ export default function RootLayout({
       "https://www.tiktok.com/@elhaganofficial",
       "https://www.linkedin.com/in/mohamed-mahmoud-elhagan-09ba2a338/",
     ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+20-106-111-9700",
-      email: "me@elhagan.com",
-      contactType: "sales",
-      areaServed: ["EG", "SA", "AE", "KW", "FR"],
-      availableLanguage: ["English", "Arabic"],
-    },
   };
 
   return (
     <html
       lang="en"
       dir="ltr"
-      className={`${cormorant.variable} ${manrope.variable} ${alexandria.variable}`}
+      className={`${jakarta.variable} ${playfair.variable} ${cairo.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#070709] text-[#f4f1ea] antialiased">
+      <body className="min-h-screen bg-white text-[#0f172a] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

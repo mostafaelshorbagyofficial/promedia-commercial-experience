@@ -19,7 +19,7 @@ function AnimatedCounter({
   locale: "en" | "ar";
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, amount: 0.2 });
   const [value, setValue] = useState(target);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ function AnimatedCounter({
       return;
     }
 
-    const duration = 1100;
+    const duration = 950;
     const startTime = performance.now();
     let frameId = 0;
 
@@ -76,30 +76,29 @@ export function ImpactSection() {
   return (
     <section
       id="impact"
-      className="relative border-t border-[#f4f1ea]/10 bg-[#0d0d11] py-20 sm:py-28"
+      className="bg-[#0E131F] py-20 text-white sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl">
-          <p className="text-[11px] font-semibold tracking-[0.22em] text-[#c8a97e] uppercase">
-            {locale === "ar" ? "٠٤ / الأثر الرقمي والانتشار الجماهيري" : `04 / ${impact.eyebrow.en}`}
-          </p>
-          <h2 className="font-display mt-3 text-3xl font-semibold leading-tight text-[#f4f1ea] sm:text-5xl">
-            {t(impact.headline)}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#a6a095] sm:text-base">
+        {/* High-Contrast ProMedia Navy Statement Header */}
+        <div className="grid gap-6 border-b border-white/15 pb-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-extrabold tracking-[0.2em] text-[#E24A4A] uppercase">
+              {locale === "ar" ? "٠٤ / الانتشار الجماهيري والتأثير" : `04 / ${impact.eyebrow.en}`}
+            </p>
+            <h2 className="editorial-title mt-3 text-3xl font-extrabold text-white sm:text-5xl">
+              {t(impact.headline)}
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-slate-300 sm:text-base lg:col-span-5">
             {t(impact.subtitle)}
           </p>
         </div>
 
-        {/* Monumental Reported Cumulative Metrics */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {/* Monumental Typographic Figures (Separated by Clean Vertical Rules — Not Dashboard Boxes) */}
+        <div className="grid divide-y divide-white/15 border-b border-white/15 md:grid-cols-3 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse">
           {impact.metrics.map((metric) => (
-            <div
-              key={metric.id}
-              className="flex flex-col justify-between border border-[#f4f1ea]/10 bg-[#121217] p-7 sm:p-9"
-            >
-              <div className="font-display text-5xl font-semibold tracking-tight text-[#c8a97e] sm:text-6xl">
+            <div key={metric.id} className="py-10 md:px-8 md:first:ps-0 md:last:pe-0">
+              <div className="text-6xl font-black tracking-tight text-white sm:text-7xl">
                 <AnimatedCounter
                   target={metric.target}
                   suffix={metric.suffix}
@@ -107,66 +106,45 @@ export function ImpactSection() {
                   locale={locale}
                 />
               </div>
-              <div className="mt-6 border-t border-[#f4f1ea]/10 pt-4">
-                <p className="text-base font-semibold tracking-[0.04em] text-[#f4f1ea]">
-                  {t(metric.label)}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#a6a095]">
-                  {t(metric.detail)}
-                </p>
-              </div>
+              <p className="mt-4 text-sm font-extrabold tracking-[0.12em] text-[#E24A4A] uppercase">
+                {t(metric.label)}
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                {t(metric.detail)}
+              </p>
             </div>
           ))}
         </div>
 
-        {/* Transparent Disclaimer */}
-        <div className="mt-6 flex items-start gap-2.5 text-xs text-[#78736a]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a97e]/80" aria-hidden="true" />
-          <p>{t(impact.disclaimer)}</p>
+        {/* Transparent Source Disclosure */}
+        <div className="mt-6 flex items-start gap-2.5 text-xs text-slate-400">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#E24A4A]" aria-hidden="true" />
+          <p className="leading-relaxed">{t(impact.disclaimer)}</p>
         </div>
 
-        {/* Verified Official Social Presence */}
-        <div className="mt-14 border-t border-[#f4f1ea]/10 pt-10">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <h3 className="text-xs font-semibold tracking-[0.18em] text-[#f4f1ea] uppercase">
-              {locale === "ar"
-                ? "المنصات الرسمية الموثقة"
-                : "Verified Official Channels"}
-            </h3>
-            <p className="text-xs text-[#78736a]">
-              {locale === "ar"
-                ? "روابط الحسابات الرسمية لبروميديا ومحمد الهجان"
-                : "Direct links to official ProMedia & Mohamed Elhagan profiles"}
-            </p>
-          </div>
+        {/* Official Verified Channels Strip */}
+        <div className="mt-14 pt-8">
+          <p className="text-xs font-extrabold tracking-[0.18em] text-slate-300 uppercase">
+            {locale === "ar"
+              ? "الحسابات الرسمية الموثقة لبروميديا ومحمد الهجان"
+              : "Verified Official Channels — ProMedia & Mohamed Elhagan"}
+          </p>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 flex flex-wrap gap-3">
             {SOCIAL_ACCOUNTS.map((account) => (
               <a
                 key={account.id}
                 href={account.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[76px] items-center justify-between gap-3 rounded-sm border border-[#f4f1ea]/10 bg-[#101015] px-4 py-3.5 transition-colors hover:border-[#c8a97e]/50 hover:bg-[#16161d]"
+                className="group inline-flex min-h-[46px] items-center gap-2.5 border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#E24A4A] hover:bg-[#E24A4A]"
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-[#f4f1ea]">
-                      {account.platform}
-                    </span>
-                    <span className="text-[10px] tracking-[0.08em] text-[#c8a97e] uppercase">
-                      {account.owner === "ProMedia" ? "ProMedia" : "Official"}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 truncate text-xs text-[#a6a095]" dir="ltr">
-                    {account.handle}
-                  </p>
-                  <p className="mt-1 truncate text-[11px] text-[#78736a]">
-                    {t(account.label)}
-                  </p>
-                </div>
+                <span className="font-bold">{account.platform}</span>
+                <span className="text-slate-300 group-hover:text-white/90" dir="ltr">
+                  {account.handle}
+                </span>
                 <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-[#78736a] transition-colors group-hover:text-[#c8a97e] rtl:-scale-x-100"
+                  className="h-3.5 w-3.5 text-slate-400 group-hover:text-white rtl:-scale-x-100"
                   aria-hidden="true"
                 />
               </a>

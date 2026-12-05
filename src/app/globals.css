@@ -1,30 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #070709;
-  --bg-charcoal: #0f0f13;
-  --bg-elevated: #16161c;
-  --ink-ivory: #f4f1ea;
-  --ink-muted: #a6a095;
-  --ink-subtle: #78736a;
-  --accent-gold: #c8a97e;
-  --accent-gold-light: #e2caa3;
-  --border-subtle: rgba(244, 241, 234, 0.09);
-  --border-gold: rgba(200, 169, 126, 0.28);
+  color-scheme: light;
+  --pm-white: #ffffff;
+  --pm-surface: #f8fafc;
+  --pm-surface-alt: #f1f5f9;
+  --pm-navy: #0e131f;
+  --pm-slate: #2e384d;
+  --pm-ink: #0f172a;
+  --pm-muted: #475569;
+  --pm-subtle: #64748b;
+  --pm-red: #e24a4a;
+  --pm-red-hover: #c93b3b;
+  --pm-border: #e2e8f0;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-obsidian);
-    color: var(--ink-ivory);
+    background-color: var(--pm-white);
+    color: var(--pm-ink);
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--bg-obsidian);
-    color: var(--ink-ivory);
-    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    background-color: var(--pm-white);
+    color: var(--pm-ink);
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -33,32 +35,39 @@
   }
 
   html[dir="rtl"] body {
-    font-family: var(--font-alexandria), var(--font-manrope), system-ui, sans-serif;
+    font-family: var(--font-cairo), var(--font-jakarta), system-ui, sans-serif;
   }
 
   ::selection {
-    background-color: rgba(200, 169, 126, 0.3);
-    color: #f4f1ea;
+    background-color: #e24a4a;
+    color: #ffffff;
   }
 }
 
-.font-display {
-  font-family: var(--font-cormorant), Georgia, serif;
+.font-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
 }
 
-html[dir="rtl"] .font-display {
-  font-family: var(--font-alexandria), system-ui, sans-serif;
-  letter-spacing: 0 !important;
+html[dir="rtl"] .font-editorial {
+  font-family: var(--font-cairo), system-ui, sans-serif;
+  font-style: normal !important;
 }
 
-.editorial-rule {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(200, 169, 126, 0.35),
-    transparent
-  );
+.editorial-title {
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+html[dir="rtl"] .editorial-title {
+  letter-spacing: 0;
+  line-height: 1.18;
+}
+
+.bg-grid-pattern-light {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

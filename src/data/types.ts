@@ -56,6 +56,8 @@ export interface BrandProject {
   image: string;
   imageAlt: LocalizedText;
   secondaryImage?: string;
+  brandLogo?: string;
+  accentColor: string;
   watchUrl: string;
   watchLabel: LocalizedText;
   featuredVideoId?: string;
@@ -68,4 +70,9 @@ export interface SocialAccount {
   url: string;
   owner: "ProMedia" | "Mohamed Elhagan";
   label: LocalizedText;
+}
+
+export interface BrandLogoItem {
+  name: string;
+  src: string;
 }

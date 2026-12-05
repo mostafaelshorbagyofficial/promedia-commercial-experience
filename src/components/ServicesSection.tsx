@@ -1,153 +1,162 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Check, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SERVICE_PILLARS } from "@/data/services";
 
 export function ServicesSection() {
   const { locale, t } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = SERVICE_PILLARS[activeIndex];
 
   return (
     <section
       id="services"
-      className="relative border-t border-[#f4f1ea]/10 bg-[#0b0b0e] py-20 sm:py-28"
+      className="border-b border-slate-200 bg-[#F8FAFC] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#f4f1ea]/10 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#c8a97e] uppercase">
-              {locale === "ar" ? "٠٢ / قدرات بروميديا التجارية" : "02 / WHAT PROMEDIA OFFERS"}
+        {/* Editorial Section Header */}
+        <div className="grid gap-6 border-b border-slate-200 pb-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-extrabold tracking-[0.2em] text-[#E24A4A] uppercase">
+              {locale === "ar" ? "٠٢ / قدرات وخدمات بروميديا" : "02 / CAPABILITIES & SERVICES"}
             </p>
-            <h2 className="font-display mt-3 text-3xl font-semibold leading-tight text-[#f4f1ea] sm:text-5xl">
+            <h2 className="editorial-title mt-3 text-3xl font-extrabold text-slate-950 sm:text-5xl">
               {locale === "ar"
-                ? "ثلاث ركائز تجارية متكاملة لنمو علامتك التجارية"
-                : "Three Commercial Pillars Built to Move Markets"}
+                ? "قدرات متكاملة تحوّل الأفكار إلى أثر تجاري"
+                : "Integrated Capabilities Built for Commercial Scale"}
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#a6a095] sm:text-base">
+          <p className="text-sm leading-relaxed text-slate-600 sm:text-base lg:col-span-5">
             {locale === "ar"
-              ? "كل خدمة مصممة لتحقيق أثر ملموس: من الفكرة الإعلانية والتصوير السينمائي وحتى التوزيع عبر المؤثرين والمنصات."
-              : "Validated across broadcast, commercial film, and digital media—every capability is engineered to convert creative craft into commercial presence."}
+              ? "من الإعلانات الممولة والتسويق الرقمي إلى التصوير السينمائي وشبكة تضم أكثر من ٥٠٠ صانع محتوى — كل ما تحتاجه علامتك تحت سقف واحد."
+              : "From commercial advertising and cinema production to original shows and a 500+ creator network—every capability works together under one roof."}
           </p>
         </div>
 
-        {/* Three Editorial Pillars */}
-        <div className="mt-14 space-y-16 lg:space-y-24">
-          {SERVICE_PILLARS.map((pillar, index) => {
-            const isReversed = index % 2 === 1;
-            return (
-              <motion.article
-                key={pillar.id}
-                initial={{ opacity: 0.01, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.35 }}
-                className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
-              >
-                {/* Visual Evidence */}
-                <div
-                  className={`lg:col-span-5 ${
-                    isReversed ? "lg:order-2" : "lg:order-1"
-                  }`}
-                >
-                  <div className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-[#f4f1ea]/12 bg-[#141419]">
-                    <Image
-                      src={pillar.image}
-                      alt={t(pillar.imageAlt)}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-                      {pillar.sourceServices[locale].map((tag) => (
-                        <span
-                          key={tag}
-                          className="border border-[#c8a97e]/35 bg-[#070709]/80 px-2.5 py-1 text-[11px] font-medium text-[#f4f1ea] backdrop-blur-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Commercial Copy */}
-                <div
-                  className={`lg:col-span-7 ${
-                    isReversed ? "lg:order-1" : "lg:order-2"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="font-display text-3xl font-semibold text-[#c8a97e]">
-                      {pillar.number}
-                    </span>
-                    <span className="h-px w-10 bg-[#c8a97e]/40" />
-                    <span className="text-[11px] font-medium tracking-[0.16em] text-[#a6a095] uppercase">
-                      {t(pillar.subtitle)}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display mt-3 text-2xl font-semibold text-[#f4f1ea] sm:text-4xl">
-                    {t(pillar.title)}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-relaxed text-[#d7d2c8] sm:text-base">
-                    {t(pillar.whatWeDo)}
-                  </p>
-
-                  {/* Problem Solved Callout */}
-                  <div className="mt-5 border-s-2 border-[#c8a97e] bg-[#121217] px-4 py-3.5">
-                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#c8a97e] uppercase">
-                      {locale === "ar" ? "المشكلة التي نحلّها" : "Commercial Problem Solved"}
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#a6a095]">
-                      {t(pillar.problemSolved)}
-                    </p>
-                  </div>
-
-                  {/* Client Deliverables */}
-                  <div className="mt-6">
-                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#a6a095] uppercase">
-                      {locale === "ar" ? "ما الذي يحصل عليه العميل" : "What Your Brand Receives"}
-                    </p>
-                    <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                      {pillar.deliverables[locale].map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-sm text-[#e6e1d7]"
-                        >
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a97e]"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-7">
-                    <a
-                      href="#contact"
-                      className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#c8a97e] uppercase transition-colors hover:text-[#e2caa3]"
-                    >
-                      <span>
-                        {locale === "ar"
-                          ? "اطلب عرضًا لهذه الخدمة"
-                          : "Request a Commercial Proposal"}
+        {/* Asymmetrical Editorial Service Explorer (Interactive Index + Live Visual Stage — No Card Grid!) */}
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Left 7 Columns: Clean Numbered Editorial List */}
+          <div className="divide-y divide-slate-200 border-b border-slate-200 lg:col-span-7">
+            {SERVICE_PILLARS.map((pillar, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <div key={pillar.id} className="py-7 first:pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-expanded={isSelected}
+                    className="group flex w-full items-start justify-between gap-4 text-start focus-visible:outline-none"
+                  >
+                    <div className="flex items-baseline gap-5">
+                      <span
+                        className={`font-mono text-sm font-extrabold ${
+                          isSelected ? "text-[#E24A4A]" : "text-slate-400"
+                        }`}
+                      >
+                        {pillar.number}
                       </span>
-                      <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-                    </a>
-                  </div>
+                      <div>
+                        <h3
+                          className={`text-2xl font-extrabold tracking-tight transition-colors sm:text-3xl ${
+                            isSelected
+                              ? "text-slate-950"
+                              : "text-slate-500 group-hover:text-slate-950"
+                          }`}
+                        >
+                          {t(pillar.title)}
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold tracking-[0.08em] text-slate-500 uppercase">
+                          {t(pillar.subtitle)}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className={`mt-1.5 h-5 w-5 shrink-0 transition-transform rtl:-scale-x-100 ${
+                        isSelected
+                          ? "text-[#E24A4A]"
+                          : "text-slate-400 group-hover:text-slate-900"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {isSelected && (
+                    <div className="mt-5 ps-9 sm:ps-10">
+                      <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                        {t(pillar.whatWeDo)}
+                      </p>
+
+                      <p className="mt-4 border-s-2 border-[#E24A4A] ps-4 text-sm font-medium text-slate-800">
+                        {t(pillar.problemSolved)}
+                      </p>
+
+                      <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                        {pillar.deliverables[locale].map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-xs font-medium text-slate-700 sm:text-sm"
+                          >
+                            <Check
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#E24A4A]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-6">
+                        <a
+                          href="#contact"
+                          className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.14em] text-[#E24A4A] uppercase hover:text-[#C93B3B]"
+                        >
+                          <span>
+                            {locale === "ar"
+                              ? "ناقش هذه الخدمة مع فريقنا"
+                              : "Discuss This Capability"}
+                          </span>
+                          <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </motion.article>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Right 5 Columns: Sticky Full-Bleed Visual Evidence Stage */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+              <Image
+                key={active.id}
+                src={active.image}
+                alt={t(active.imageAlt)}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+              <div className="flex flex-wrap gap-2">
+                {active.sourceServices[locale].map((tag) => (
+                  <span
+                    key={tag}
+                    className="bg-slate-200/80 px-2.5 py-1 text-[11px] font-bold text-slate-800"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <span className="font-mono text-xs font-bold text-slate-400">
+                {active.number} / 0{SERVICE_PILLARS.length}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

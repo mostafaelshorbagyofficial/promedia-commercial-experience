@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, Phone, Mail, MessageSquare, CheckCircle2, AlertTriangle, MapPin } from "lucide-react";
+import {
+  Send,
+  Phone,
+  Mail,
+  MessageSquare,
+  CheckCircle2,
+  AlertTriangle,
+  MapPin,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { COMPANY_INFO } from "@/data/company";
 
@@ -26,27 +34,27 @@ const INITIAL_FORM: FormState = {
 const SERVICE_OPTIONS = [
   {
     value: "Advertising & Marketing Campaign",
-    label: { en: "Advertising & Marketing Campaign", ar: "حملة إعلانية وتسويق استراتيجي" },
+    label: { en: "Advertising & Digital Marketing Campaign", ar: "حملة إعلانية وتسويق رقمي" },
   },
   {
-    value: "Commercial & Media Production",
-    label: { en: "Commercial & Media Production", ar: "إنتاج إعلاني وإعلامي سينمائي" },
+    value: "Video & Commercial Production",
+    label: { en: "Video & Commercial Film Production", ar: "إنتاج فيديو وأفلام إعلانية" },
   },
   {
     value: "TV / Digital Show & 4K Podcast",
-    label: { en: "TV / Digital Show & 4K Podcast", ar: "برنامج رقمي / تلفزيوني أو بودكاست 4K" },
+    label: { en: "TV / Digital Show or 4K Podcast", ar: "برنامج رقمي / تلفزيوني أو بودكاست 4K" },
   },
   {
-    value: "Influencer Marketing & Brand Partnership",
-    label: { en: "Influencer Marketing & Brand Partnership", ar: "التسويق عبر المؤثرين وشراكة علامة تجارية" },
+    value: "Influencer Marketing & Brand Collaboration",
+    label: { en: "Influencer Marketing & Brand Collaboration", ar: "التسويق عبر المؤثرين وشراكة علامة" },
   },
   {
     value: "Personal Branding & Executive Media",
-    label: { en: "Personal Branding & Executive Media", ar: "بناء العلامة الشخصية والظهور الإعلامي" },
+    label: { en: "Personal Branding & Executive Presence", ar: "بناء العلامة الشخصية والظهور الإعلامي" },
   },
   {
-    value: "Event Coverage & Corporate Film",
-    label: { en: "Event Coverage & Corporate Film", ar: "تغطية الفعاليات وأفلام الشركات" },
+    value: "Marketing Partnership / Show Sponsorship",
+    label: { en: "Show Sponsorship & Marketing Partnership", ar: "رعاية برنامج وشراكة تسويقية" },
   },
 ];
 
@@ -64,23 +72,33 @@ export function ContactSection() {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (form.company.trim().length < 2) {
       next.company =
-        locale === "ar" ? "يرجى إدخال اسم الشركة أو العلامة التجارية" : "Please enter your company or brand name.";
+        locale === "ar"
+          ? "يرجى إدخال اسم الشركة أو العلامة التجارية"
+          : "Please enter your company or brand name.";
     }
     if (form.contactPerson.trim().length < 2) {
       next.contactPerson =
-        locale === "ar" ? "يرجى إدخال اسم مسؤول التواصل" : "Please enter the contact person's name.";
+        locale === "ar"
+          ? "يرجى إدخال اسم مسؤول التواصل"
+          : "Please enter the contact person's name.";
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email =
-        locale === "ar" ? "يرجى إدخال بريد إلكتروني صحيح" : "Please enter a valid work email address.";
+        locale === "ar"
+          ? "يرجى إدخال بريد إلكتروني صحيح"
+          : "Please enter a valid work email address.";
     }
     if (form.phone.trim().length < 7) {
       next.phone =
-        locale === "ar" ? "يرجى إدخال رقم هاتف صحيح" : "Please enter a valid phone number.";
+        locale === "ar"
+          ? "يرجى إدخال رقم هاتف صحيح"
+          : "Please enter a valid phone number.";
     }
     if (!form.service) {
       next.service =
-        locale === "ar" ? "يرجى اختيار الخدمة المطلوبة" : "Please select a required service.";
+        locale === "ar"
+          ? "يرجى اختيار الخدمة المطلوبة"
+          : "Please select a required service.";
     }
     if (form.description.trim().length < 15) {
       next.description =
@@ -92,11 +110,10 @@ export function ContactSection() {
     return Object.keys(next).length === 0;
   };
 
-  const buildDirectDispatchText = () => {
-    return encodeURIComponent(
+  const buildDirectDispatchText = () =>
+    encodeURIComponent(
       `ProMedia Commercial Inquiry\nCompany: ${form.company}\nContact: ${form.contactPerson}\nEmail: ${form.email}\nPhone: ${form.phone}\nService: ${form.service}\nBrief: ${form.description}`
     );
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -128,7 +145,7 @@ export function ContactSection() {
           status: "unconfigured",
           message:
             locale === "ar"
-              ? "تم التحقق من بيانات طلبك بنجاح. خدمة الإرسال التلقائي عبر البريد الإلكتروني غير مُفعّلة في هذه البيئة بعد — يمكنك إرسال الملخص فورًا عبر واتساب الرسمي أو البريد الإلكتروني أدناه."
+              ? "تم التحقق من بيانات طلبك بنجاح. خدمة الإرسال التلقائي عبر البريد غير مُفعّلة في هذه البيئة بعد — يمكنك إرسال الملخص فورًا عبر واتساب الرسمي أو البريد الإلكتروني أدناه."
               : "Your brief passed validation, but automated server email delivery (RESEND_API_KEY / CONTACT_WEBHOOK_URL) is not yet configured in this environment. Send your brief immediately via official WhatsApp or Email below.",
         });
       } else {
@@ -157,40 +174,40 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[#c8a97e]/20 bg-[#0c0c10] py-20 sm:py-28"
+      className="bg-[#F8FAFC] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Commercial Pitch & Direct Channels */}
+          {/* Left 5 Columns: Commercial Conversion Pitch */}
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#c8a97e] uppercase">
-              {locale === "ar" ? "٠٨ / تواصل تجاري مباشر" : "08 / COMMERCIAL INQUIRY"}
+            <p className="text-xs font-extrabold tracking-[0.2em] text-[#E24A4A] uppercase">
+              {locale === "ar" ? "٠٨ / مكتب الشراكات التجارية" : "08 / COMMERCIAL PARTNERSHIP DESK"}
             </p>
-            <h2 className="font-display mt-3 text-4xl font-semibold leading-[1.08] text-[#f4f1ea] sm:text-5xl">
+            <h2 className="editorial-title mt-3 text-4xl font-extrabold text-slate-950 sm:text-5xl">
               {locale === "ar"
                 ? "لنصنع معًا حملتك الكبرى القادمة."
                 : "LET'S BUILD YOUR NEXT BIG CAMPAIGN."}
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-[#a6a095] sm:text-base">
+            <p className="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
               {locale === "ar"
-                ? "سواء كنت تخطط لإطلاق حملة إعلانية، إنتاج فيلم تجاري أو بودكاست 4K، أو شراكة مؤثرين لعلامتك — فريق بروميديا جاهز لتحويل رؤيتك إلى نتائج."
-                : "Whether you are launching a regional advertising campaign, producing a flagship brand film or 4K show, or activating influencer partnerships—share your brief with ProMedia."}
+                ? "تواصل مع فريق بروميديا لمناقشة الحملات الإعلانية، الإنتاج المرئي، التعاون مع المؤثرين، أو الشراكات التسويقية لعلامتك التجارية."
+                : "Speak directly with ProMedia about advertising campaigns, commercial video production, influencer collaborations, or show sponsorships."}
             </p>
 
-            {/* Verified Direct Contact Channels */}
-            <div className="mt-9 space-y-4 border-t border-[#f4f1ea]/10 pt-8">
+            {/* Direct Business Channels */}
+            <div className="mt-9 divide-y divide-slate-200 border-t border-b border-slate-200">
               <a
                 href={COMPANY_INFO.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3.5 text-sm text-[#f4f1ea] transition-colors hover:text-[#c8a97e]"
+                className="flex items-center gap-4 py-4 text-sm text-slate-900 transition-colors hover:text-[#E24A4A]"
               >
-                <MessageSquare className="h-4 w-4 shrink-0 text-[#c8a97e]" />
+                <MessageSquare className="h-5 w-5 shrink-0 text-[#E24A4A]" />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-[#78736a]">
+                  <p className="text-[11px] font-bold tracking-[0.12em] text-slate-500 uppercase">
                     {locale === "ar" ? "واتساب الأعمال الرسمي" : "Official Business WhatsApp"}
                   </p>
-                  <p dir="ltr" className="font-medium">
+                  <p dir="ltr" className="font-bold">
                     {COMPANY_INFO.contact.whatsappDisplay}
                   </p>
                 </div>
@@ -198,14 +215,14 @@ export function ContactSection() {
 
               <a
                 href={`mailto:${COMPANY_INFO.contact.primaryEmail}`}
-                className="flex items-center gap-3.5 text-sm text-[#f4f1ea] transition-colors hover:text-[#c8a97e]"
+                className="flex items-center gap-4 py-4 text-sm text-slate-900 transition-colors hover:text-[#E24A4A]"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#c8a97e]" />
+                <Mail className="h-5 w-5 shrink-0 text-[#E24A4A]" />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-[#78736a]">
+                  <p className="text-[11px] font-bold tracking-[0.12em] text-slate-500 uppercase">
                     {locale === "ar" ? "البريد الإلكتروني التجاري" : "Commercial Email"}
                   </p>
-                  <p dir="ltr" className="font-medium">
+                  <p dir="ltr" className="font-bold">
                     {COMPANY_INFO.contact.primaryEmail} · {COMPANY_INFO.contact.studioEmail}
                   </p>
                 </div>
@@ -213,39 +230,38 @@ export function ContactSection() {
 
               <a
                 href={COMPANY_INFO.contact.egyptPhoneHref}
-                className="flex items-center gap-3.5 text-sm text-[#f4f1ea] transition-colors hover:text-[#c8a97e]"
+                className="flex items-center gap-4 py-4 text-sm text-slate-900 transition-colors hover:text-[#E24A4A]"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#c8a97e]" />
+                <Phone className="h-5 w-5 shrink-0 text-[#E24A4A]" />
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-[#78736a]">
+                  <p className="text-[11px] font-bold tracking-[0.12em] text-slate-500 uppercase">
                     {locale === "ar" ? "الهاتف المباشر (مصر · فرنسا)" : "Direct Phone (Egypt · France)"}
                   </p>
-                  <p dir="ltr" className="font-medium">
+                  <p dir="ltr" className="font-bold">
                     {COMPANY_INFO.contact.egyptPhone} · {COMPANY_INFO.contact.francePhone}
                   </p>
                 </div>
               </a>
 
-              <div className="flex items-center gap-3.5 text-sm text-[#a6a095]">
-                <MapPin className="h-4 w-4 shrink-0 text-[#c8a97e]" />
-                <span>{t(COMPANY_INFO.bases)}</span>
+              <div className="flex items-center gap-4 py-4 text-sm text-slate-600">
+                <MapPin className="h-5 w-5 shrink-0 text-slate-400" />
+                <span className="font-medium">{t(COMPANY_INFO.bases)}</span>
               </div>
             </div>
           </div>
 
-          {/* Right Commercial Inquiry Form */}
+          {/* Right 7 Columns: Clean Architectural Inquiry Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-sm border border-[#f4f1ea]/12 bg-[#111116] p-6 sm:p-9"
+              className="border border-slate-200 bg-white p-6 shadow-sm sm:p-10"
             >
               <div className="grid gap-5 sm:grid-cols-2">
-                {/* Company / Brand Name */}
                 <div>
                   <label
                     htmlFor="company"
-                    className="block text-xs font-medium tracking-[0.1em] text-[#d7d2c8] uppercase"
+                    className="block text-xs font-extrabold tracking-[0.08em] text-slate-800 uppercase"
                   >
                     {locale === "ar" ? "الشركة / العلامة التجارية *" : "Company / Brand Name *"}
                   </label>
@@ -256,19 +272,18 @@ export function ContactSection() {
                     required
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
-                    placeholder={locale === "ar" ? "اسم شركتك أو علامتك" : "Acme Brands"}
-                    className="mt-2 w-full rounded-sm border border-[#f4f1ea]/15 bg-[#070709] px-4 py-3 text-sm text-[#f4f1ea] placeholder-[#5e5a53] focus:border-[#c8a97e] focus:outline-none"
+                    placeholder={locale === "ar" ? "اسم شركتك أو علامتك" : "Your Company or Brand"}
+                    className="mt-2 w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 placeholder-slate-400 focus:border-[#E24A4A] focus:outline-none"
                   />
                   {errors.company && (
-                    <p className="mt-1.5 text-xs text-red-400">{errors.company}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#E24A4A]">{errors.company}</p>
                   )}
                 </div>
 
-                {/* Contact Person */}
                 <div>
                   <label
                     htmlFor="contactPerson"
-                    className="block text-xs font-medium tracking-[0.1em] text-[#d7d2c8] uppercase"
+                    className="block text-xs font-extrabold tracking-[0.08em] text-slate-800 uppercase"
                   >
                     {locale === "ar" ? "مسؤول التواصل *" : "Contact Person *"}
                   </label>
@@ -279,19 +294,20 @@ export function ContactSection() {
                     required
                     value={form.contactPerson}
                     onChange={(e) => setForm({ ...form, contactPerson: e.target.value })}
-                    placeholder={locale === "ar" ? "الاسم الكامل والمنصب" : "Full Name"}
-                    className="mt-2 w-full rounded-sm border border-[#f4f1ea]/15 bg-[#070709] px-4 py-3 text-sm text-[#f4f1ea] placeholder-[#5e5a53] focus:border-[#c8a97e] focus:outline-none"
+                    placeholder={locale === "ar" ? "الاسم الكامل والمنصب" : "Full Name & Role"}
+                    className="mt-2 w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 placeholder-slate-400 focus:border-[#E24A4A] focus:outline-none"
                   />
                   {errors.contactPerson && (
-                    <p className="mt-1.5 text-xs text-red-400">{errors.contactPerson}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#E24A4A]">
+                      {errors.contactPerson}
+                    </p>
                   )}
                 </div>
 
-                {/* Email Address */}
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-xs font-medium tracking-[0.1em] text-[#d7d2c8] uppercase"
+                    className="block text-xs font-extrabold tracking-[0.08em] text-slate-800 uppercase"
                   >
                     {locale === "ar" ? "البريد الإلكتروني *" : "Email Address *"}
                   </label>
@@ -304,18 +320,17 @@ export function ContactSection() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="mt-2 w-full rounded-sm border border-[#f4f1ea]/15 bg-[#070709] px-4 py-3 text-sm text-[#f4f1ea] placeholder-[#5e5a53] focus:border-[#c8a97e] focus:outline-none"
+                    className="mt-2 w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 placeholder-slate-400 focus:border-[#E24A4A] focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs text-red-400">{errors.email}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#E24A4A]">{errors.email}</p>
                   )}
                 </div>
 
-                {/* Phone Number */}
                 <div>
                   <label
                     htmlFor="phone"
-                    className="block text-xs font-medium tracking-[0.1em] text-[#d7d2c8] uppercase"
+                    className="block text-xs font-extrabold tracking-[0.08em] text-slate-800 uppercase"
                   >
                     {locale === "ar" ? "رقم الهاتف *" : "Phone Number *"}
                   </label>
@@ -328,19 +343,18 @@ export function ContactSection() {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="+20 1XX XXX XXXX"
-                    className="mt-2 w-full rounded-sm border border-[#f4f1ea]/15 bg-[#070709] px-4 py-3 text-sm text-[#f4f1ea] placeholder-[#5e5a53] focus:border-[#c8a97e] focus:outline-none"
+                    className="mt-2 w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 placeholder-slate-400 focus:border-[#E24A4A] focus:outline-none"
                   />
                   {errors.phone && (
-                    <p className="mt-1.5 text-xs text-red-400">{errors.phone}</p>
+                    <p className="mt-1.5 text-xs font-medium text-[#E24A4A]">{errors.phone}</p>
                   )}
                 </div>
               </div>
 
-              {/* Required Service */}
               <div className="mt-5">
                 <label
                   htmlFor="service"
-                  className="block text-xs font-medium tracking-[0.1em] text-[#d7d2c8] uppercase"
+                  className="block text-xs font-extrabold tracking-[0.08em] text-slate-800 uppercase"
                 >
                   {locale === "ar" ? "الخدمة المطلوبة *" : "Required Service *"}
                 </label>
@@ -350,7 +364,7 @@ export function ContactSection() {
                   required
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
-                  className="mt-2 w-full rounded-sm border border-[#f4f1ea]/15 bg-[#070709] px-4 py-3 text-sm text-[#f4f1ea] focus:border-[#c8a97e] focus:outline-none"
+                  className="mt-2 w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 focus:border-[#E24A4A] focus:outline-none"
                 >
                   <option value="">
                     {locale === "ar" ? "اختر الخدمة..." : "Select a commercial service..."}
@@ -362,15 +376,14 @@ export function ContactSection() {
                   ))}
                 </select>
                 {errors.service && (
-                  <p className="mt-1.5 text-xs text-red-400">{errors.service}</p>
+                  <p className="mt-1.5 text-xs font-medium text-[#E24A4A]">{errors.service}</p>
                 )}
               </div>
 
-              {/* Project Description */}
               <div className="mt-5">
                 <label
                   htmlFor="description"
-                  className="block text-xs font-medium tracking-[0.1em] text-[#d7d2c8] uppercase"
+                  className="block text-xs font-extrabold tracking-[0.08em] text-slate-800 uppercase"
                 >
                   {locale === "ar" ? "تفاصيل المشروع أو الحملة *" : "Project Description *"}
                 </label>
@@ -384,21 +397,22 @@ export function ContactSection() {
                   placeholder={
                     locale === "ar"
                       ? "شاركنا أهداف الحملة، السوق المستهدف، والجدول الزمني المتوقع..."
-                      : "Tell us about your campaign goals, target market, timeline, and production scope..."
+                      : "Share your campaign objectives, target market, timeline, and production scope..."
                   }
-                  className="mt-2 w-full rounded-sm border border-[#f4f1ea]/15 bg-[#070709] px-4 py-3 text-sm text-[#f4f1ea] placeholder-[#5e5a53] focus:border-[#c8a97e] focus:outline-none"
+                  className="mt-2 w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 placeholder-slate-400 focus:border-[#E24A4A] focus:outline-none"
                 />
                 {errors.description && (
-                  <p className="mt-1.5 text-xs text-red-400">{errors.description}</p>
+                  <p className="mt-1.5 text-xs font-medium text-[#E24A4A]">
+                    {errors.description}
+                  </p>
                 )}
               </div>
 
-              {/* Submit Button */}
               <div className="mt-6">
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-sm bg-[#c8a97e] px-6 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#070709] uppercase transition-colors hover:bg-[#e2caa3] disabled:opacity-60"
+                  className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 bg-[#E24A4A] px-6 py-3.5 text-xs font-extrabold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#C93B3B] disabled:opacity-60"
                 >
                   <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
                   <span>
@@ -413,13 +427,12 @@ export function ContactSection() {
                 </button>
               </div>
 
-              {/* Honest Delivery Status Feedback */}
               {result.status === "delivered" && (
                 <div
                   role="status"
-                  className="mt-5 flex items-start gap-3 rounded-sm border border-emerald-500/35 bg-emerald-950/30 p-4 text-xs text-emerald-200"
+                  className="mt-5 flex items-start gap-3 border border-emerald-200 bg-emerald-50 p-4 text-xs font-medium text-emerald-900"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <p>{result.message}</p>
                 </div>
               )}
@@ -427,18 +440,18 @@ export function ContactSection() {
               {(result.status === "unconfigured" || result.status === "error") && (
                 <div
                   role="alert"
-                  className="mt-5 rounded-sm border border-[#c8a97e]/40 bg-[#181612] p-4 text-xs text-[#e6dfd1]"
+                  className="mt-5 border border-slate-300 bg-slate-50 p-4 text-xs text-slate-800"
                 >
                   <div className="flex items-start gap-2.5">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a97e]" />
-                    <p className="leading-relaxed">{result.message}</p>
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E24A4A]" />
+                    <p className="leading-relaxed font-medium">{result.message}</p>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <a
                       href={`${COMPANY_INFO.contact.whatsappHref}?text=${buildDirectDispatchText()}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-sm bg-[#c8a97e] px-4 py-2 text-xs font-semibold text-[#070709]"
+                      className="inline-flex min-h-[42px] items-center gap-2 bg-[#E24A4A] px-4 py-2 text-xs font-bold text-white"
                     >
                       <MessageSquare className="h-3.5 w-3.5" />
                       <span>
@@ -451,7 +464,7 @@ export function ContactSection() {
                       href={`mailto:${COMPANY_INFO.contact.primaryEmail}?subject=${encodeURIComponent(
                         `[ProMedia Inquiry] ${form.company || "Brand Inquiry"}`
                       )}&body=${buildDirectDispatchText()}`}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-[#c8a97e]/50 px-4 py-2 text-xs font-semibold text-[#f4f1ea]"
+                      className="inline-flex min-h-[42px] items-center gap-2 border border-slate-900 px-4 py-2 text-xs font-bold text-slate-950"
                     >
                       <Mail className="h-3.5 w-3.5" />
                       <span>

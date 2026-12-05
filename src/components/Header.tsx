@@ -7,112 +7,135 @@ import { useLanguage } from "@/context/LanguageContext";
 import { COMPANY_INFO } from "@/data/company";
 
 const NAV_ITEMS = [
-  { href: "#services", label: { en: "Services", ar: "خدماتنا" } },
-  { href: "#leadership", label: { en: "Leadership", ar: "القيادة" } },
-  { href: "#impact", label: { en: "Impact", ar: "التأثير" } },
-  { href: "#videos", label: { en: "Showcase", ar: "الفيديوهات" } },
-  { href: "#projects", label: { en: "Projects", ar: "المشاريع" } },
-  { href: "#contact", label: { en: "Contact", ar: "تواصل معنا" } },
+  { id: "top", num: "01", label: { en: "ProMedia", ar: "بروميديا" } },
+  { id: "services", num: "02", label: { en: "Capabilities", ar: "الخدمات" } },
+  { id: "leadership", num: "03", label: { en: "Leadership", ar: "القيادة" } },
+  { id: "impact", num: "04", label: { en: "Impact", ar: "التأثير" } },
+  { id: "videos", num: "05", label: { en: "Showcase", ar: "الفيديوهات" } },
+  { id: "projects", num: "06", label: { en: "Projects", ar: "المشاريع" } },
+  { id: "contact", num: "07", label: { en: "Contact", ar: "تواصل" } },
 ];
 
 export function Header() {
   const { locale, toggleLocale, t } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeId, setActiveId] = useState("top");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const total =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      setScrollProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+
+      const pos = window.scrollY + 200;
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(NAV_ITEMS[i].id);
+        if (el && el.offsetTop <= pos) {
+          setActiveId(NAV_ITEMS[i].id);
+          break;
+        }
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-[#f4f1ea]/10 bg-[#070709]/90 backdrop-blur-md"
-          : "bg-gradient-to-b from-[#070709]/90 via-[#070709]/50 to-transparent"
-      }`}
-    >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Official ProMedia Brand Lockup */}
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur-xl">
+      {/* ProMedia Crimson Reading Progress Indicator */}
+      <div className="h-[3px] w-full bg-slate-100">
+        <div
+          className="h-full bg-[#E24A4A] transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Official ProMedia Logo */}
         <a
           href="#top"
-          className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8a97e]"
+          className="group flex items-center gap-3.5 focus-visible:outline-none"
           aria-label="ProMedia Home"
         >
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#c8a97e]/30 bg-[#101014] p-1">
-            <Image
-              src={COMPANY_INFO.logo}
-              alt="ProMedia Official Logo"
-              width={36}
-              height={36}
-              className="h-full w-full object-contain"
-              priority
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-[0.22em] text-[#f4f1ea] uppercase">
-              {locale === "ar" ? "بروميديا" : "PROMEDIA"}
-            </span>
-            <span className="text-[10px] tracking-[0.18em] text-[#c8a97e] uppercase">
-              {t(COMPANY_INFO.tagline)}
-            </span>
-          </div>
+          <Image
+            src={COMPANY_INFO.logo}
+            alt="ProMedia Official Logo"
+            width={118}
+            height={44}
+            className="h-10 w-auto object-contain sm:h-11"
+            priority
+          />
+          <span className="hidden h-6 w-px bg-slate-200 sm:block" />
+          <span className="hidden text-[11px] font-bold tracking-[0.16em] text-slate-500 uppercase sm:block">
+            {t(COMPANY_INFO.tagline)}
+          </span>
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Numbered Editorial Desktop Navigation */}
         <nav
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-1 xl:flex"
           aria-label={locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}
         >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-xs font-medium tracking-[0.14em] text-[#a6a095] uppercase transition-colors hover:text-[#f4f1ea] focus-visible:outline-none focus-visible:text-[#c8a97e]"
-            >
-              {t(item.label)}
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`flex items-center gap-1.5 px-3 py-2 text-xs font-semibold transition-colors ${
+                  isActive
+                    ? "text-slate-950"
+                    : "text-slate-500 hover:text-slate-950"
+                }`}
+              >
+                <span
+                  className={`font-mono text-[10px] ${
+                    isActive ? "font-bold text-[#E24A4A]" : "text-slate-400"
+                  }`}
+                >
+                  {item.num}
+                </span>
+                <span>{t(item.label)}</span>
+              </a>
+            );
+          })}
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={toggleLocale}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[#f4f1ea]/15 bg-[#101014]/80 px-3 py-1.5 text-xs font-medium text-[#f4f1ea] transition-colors hover:border-[#c8a97e]/60 hover:text-[#c8a97e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8a97e]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800 transition-colors hover:border-slate-400 hover:bg-white"
             aria-label={locale === "en" ? "Switch to Arabic" : "Switch to English"}
           >
-            <Globe className="h-3.5 w-3.5 text-[#c8a97e]" aria-hidden="true" />
-            <span>{locale === "en" ? "العربية" : "EN"}</span>
+            <Globe className="h-3.5 w-3.5 text-[#E24A4A]" aria-hidden="true" />
+            <span>{locale === "en" ? "العربية" : "English"}</span>
           </button>
 
           <a
             href="#contact"
-            className="hidden min-h-[40px] items-center gap-1.5 rounded-sm bg-[#c8a97e] px-4 py-2 text-xs font-semibold tracking-[0.12em] text-[#070709] uppercase transition-colors hover:bg-[#e2caa3] sm:inline-flex"
+            className="hidden min-h-[40px] items-center gap-1.5 bg-[#E24A4A] px-4 py-2 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[#C93B3B] sm:inline-flex"
           >
-            <span>{locale === "ar" ? "ابدأ حملتك" : "Start a Campaign"}</span>
+            <span>{locale === "ar" ? "ابدأ حملتك" : "Work With Us"}</span>
             <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#f4f1ea]/15 bg-[#101014]/90 text-[#f4f1ea] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-slate-200 bg-slate-50 text-slate-900 xl:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -120,20 +143,24 @@ export function Header() {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer (rendered outside <header> so backdrop-blur doesn't trap fixed positioning) */}
       {mobileOpen && (
-        <div className="fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto border-t border-[#f4f1ea]/10 bg-[#070709]/98 px-6 py-8 backdrop-blur-lg lg:hidden">
-          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+        <div className="fixed inset-x-0 top-[79px] bottom-0 z-40 overflow-y-auto border-t border-slate-200 bg-white px-6 py-8 xl:hidden">
+          <nav className="flex flex-col" aria-label="Mobile navigation">
             {NAV_ITEMS.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
+                key={item.id}
+                href={`#${item.id}`}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[48px] items-center justify-between border-b border-[#f4f1ea]/10 py-3 text-base font-medium text-[#f4f1ea] transition-colors hover:text-[#c8a97e]"
+                className="flex min-h-[52px] items-center justify-between border-b border-slate-100 py-3 text-base font-bold text-slate-900 transition-colors hover:text-[#E24A4A]"
               >
-                <span>{t(item.label)}</span>
-                <ArrowUpRight className="h-4 w-4 text-[#c8a97e] rtl:-scale-x-100" />
+                <span className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-[#E24A4A]">{item.num}</span>
+                  <span>{t(item.label)}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-slate-400 rtl:-scale-x-100" />
               </a>
             ))}
           </nav>
@@ -142,7 +169,7 @@ export function Header() {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#c8a97e] px-5 py-3 text-sm font-semibold tracking-[0.1em] text-[#070709] uppercase"
+              className="flex min-h-[48px] items-center justify-center bg-[#E24A4A] px-5 py-3 text-sm font-bold text-white"
             >
               {t(COMPANY_INFO.hero.secondaryCta)}
             </a>
@@ -150,13 +177,13 @@ export function Header() {
               href={COMPANY_INFO.contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[48px] items-center justify-center rounded-sm border border-[#c8a97e]/40 px-5 py-3 text-sm font-medium text-[#f4f1ea]"
+              className="flex min-h-[48px] items-center justify-center border border-slate-300 px-5 py-3 text-sm font-bold text-slate-800"
             >
               WhatsApp · {COMPANY_INFO.contact.whatsappDisplay}
             </a>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
